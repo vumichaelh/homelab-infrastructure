@@ -25,8 +25,8 @@ graph TD
 
     NAS -- "NFS (Media)" --> DIONYSUS
     NAS -- "Storage Mount (Photos)" --> HERMES
-    NAS -- "iSCSI Block Storage" --> PC1
-    NAS -- "iSCSI Block Storage" --> PC2
+    NAS -- "iSCSI & SMB" --> PC1
+    NAS -- "iSCSI & SMB" --> PC2
 ```
 
 ---
@@ -35,7 +35,7 @@ graph TD
 
 | Node | Hardware | OS | Local IP | Services |
 | :--- | :--- | :--- | :--- | :--- |
-| **TrueNAS** | i7-3770k / ASUS Z77 Sabertooth / 24GB RAM | TrueNAS | `192.168.0.214` | ZFS Storage, iSCSI, Syncthing, NFS |
+| **TrueNAS** | i7-3770k / ASUS Z77 Sabertooth / 24GB RAM | TrueNAS | `192.168.0.214` | ZFS Storage, iSCSI, SMB, Syncthing, NFS |
 | **Dionysus** (Media Node) | Beelink i5-1035G1 / 16GB RAM | Debian | `192.168.0.232` | Plex (Docker + Quick Sync), Dockge |
 | **Hermes** (Utility Node) | Beelink i5-8279U / 16GB RAM | Debian | `192.168.0.231` | Immich, Home Assistant, Pi-hole, CUPS, Dockge |
 | **NYX** (Network Node) | Intel NUC i3-8109U / 4GB RAM | Windows | `192.168.0.36` | Tailscale Exit Node |
