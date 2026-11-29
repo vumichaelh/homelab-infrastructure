@@ -1,0 +1,14 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    privileged: true
+    network_mode: host
+    environment:
+      - TZ=America/Los_Angeles
+    volumes:
+      - /opt/stacks/home-assistant/config:/config
+      - /mnt/wd_backup/Security_Footage:/media/nas_recordings
+      - /run/dbus:/run/dbus:ro
+      - /etc/localtime:/etc/localtime:rohermes@Hermes:~$
