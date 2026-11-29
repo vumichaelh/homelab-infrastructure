@@ -14,8 +14,8 @@ graph TD
         HERMES["Hermes (Beelink 8279U)<br/>Immich, Home Assistant, Pi-hole, CUPS, Dockge"]
     end
 
-    subgraph Network ["Networking / Remote Access"]
-        NYX["Nyx (Intel NUC)<br/>Windows | Tailscale Exit Node"]
+    subgraph Networking ["Networking / Remote Access"]
+        NYX["NYX (Intel NUC i3-8109U)<br/>Windows | Tailscale Exit Node"]
     end
 
     subgraph Clients ["Workstations"]
