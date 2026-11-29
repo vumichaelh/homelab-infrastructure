@@ -39,8 +39,8 @@ graph TD
 | **Dionysus** (Media Node) | Beelink i5-1035G1 / 16GB RAM | Debian | `192.168.0.232` | Plex (Docker + Quick Sync), Dockge |
 | **Hermes** (Utility Node) | Beelink i5-8279U / 16GB RAM | Debian | `192.168.0.231` | Immich, Home Assistant, Pi-hole, CUPS, Dockge |
 | **NYX** (Network Node) | Intel NUC i3-8109U / 4GB RAM | Windows | `192.168.0.36` | Tailscale Exit Node |
-| **SavageApple** (PC) | i9-10900k / ASUS Z590-E ROG STRIX / 64GB RAM | Windows | `192.168.0.249` | Gaming/Work Station |
-| **Oblivion** (PC) | Ryzen 9 9900x / MSI X670E MAG Tomahawk / 32GB RAM | Windows | `192.168.0.250` | Gaming/Work Station |
+| **SavageApple** (PC) | i9-10900k / ASUS Z590-E ROG STRIX / 64GB RAM / RTX 4070 Super | Windows | `192.168.0.249` | Gaming/Work Station |
+| **Oblivion** (PC) | Ryzen 9 9900x / MSI X670E MAG Tomahawk / 32GB RAM / RTX 2070 | Windows | `192.168.0.250` | Gaming/Work Station |
 
 ---
 
