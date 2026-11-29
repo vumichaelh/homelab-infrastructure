@@ -1,0 +1,20 @@
+name: "plex"
+version: "3"
+services:
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/New_York  # Change this to your local timezone
+      - VERSION=docker
+      - PLEX_CLAIM=YOUR_PLEX_CLAIM_HERE
+    devices:
+      - /dev/dri:/dev/dri    
+    volumes:
+      - /home/dionysus/plex/config:/config
+      - /home/dionysus/plex/transcode:/transcode
+      - /home/dionysus/plex/media:/data
+    restart: unless-stopped
