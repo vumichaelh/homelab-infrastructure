@@ -1,5 +1,5 @@
 # homelab-infrastructure
-Three-node homelab infrastructure featuring TrueNAS ZFS storage and headless Debian Docker nodes.
+Four-node homelab infrastructure featuring TrueNAS ZFS storage, headless Debian Docker nodes, and a dedicated Tailscale exit node.
 
 ## Architecture Overview
 
@@ -48,31 +48,32 @@ graph TD
 
 | Service | Host Node | Local URL | Notes |
 | :--- | :--- | :--- | :--- |
-| **TrueNAS Web UI** | TrueNAS | `[http://192.168.0.214](http://192.168.0.214)` | ZFS pools, NFS shares, iSCSI targets |
-| **Syncthing** | TrueNAS | `[http://192.168.0.214:8384](http://192.168.0.214:8384)` | Andromeda Documents & seedbox Completed sync |
-| **Plex** | Dionysus | `[http://192.168.0.232:32400/web](http://192.168.0.232:32400/web)` | Hardware transcoding via `/dev/dri` |
-| **Dockge (Media)** | Dionysus | `[http://192.168.0.232:5001](http://192.168.0.232:5001)` | Docker stack manager |
-| **Immich** | Hermes | `[http://192.168.0.231:2283](http://192.168.0.231:2283)` | Photo backup & ML; library on TrueNAS |
-| **Home Assistant** | Hermes | `[http://192.168.0.231:8123](http://192.168.0.231:8123)` | Smart home automation |
-| **Pi-hole** | Hermes | `[http://192.168.0.231/admin](http://192.168.0.231/admin)` | Network-wide ad blocking & DNS |
-| **CUPS** | Hermes | `[http://192.168.0.231:631](http://192.168.0.231:631)` | Network print server |
-| **Dockge (Utility)** | Hermes | `[http://192.168.0.231:5001](http://192.168.0.231:5001)` | Docker stack manager |
+| **TrueNAS Web UI** | TrueNAS | `http://192.168.0.214` | ZFS pools, NFS shares, iSCSI targets |
+| **Syncthing** | TrueNAS | `http://192.168.0.214:8384` | Andromeda Documents & seedbox Completed sync |
+| **Plex** | Dionysus | `http://192.168.0.232:32400/web` | Hardware transcoding via `/dev/dri` |
+| **Dockge (Media)** | Dionysus | `http://192.168.0.232:5001` | Docker stack manager |
+| **Immich** | Hermes | `http://192.168.0.231:2283` | Photo backup & ML; library on TrueNAS |
+| **Home Assistant** | Hermes | `http://192.168.0.231:8123` | Smart home automation |
+| **Pi-hole** | Hermes | `http://192.168.0.231/admin` | Network-wide ad blocking & DNS |
+| **CUPS** | Hermes | `http://192.168.0.231:631` | Network print server |
+| **Dockge (Utility)** | Hermes | `http://192.168.0.231:5001` | Docker stack manager |
 | **Tailscale Exit Node** | NYX | `192.168.0.36` | Remote VPN exit node for home network traffic |
 
 ---
 
 ## Repository Structure
 
-* **`Dionysus/`** — Docker Compose files for `plex` and `dockge`, plus `fstab.txt` for the TrueNAS NFS media mount.
-* **`Hermes/`** — Docker Compose files for `immich`, `home-assistant`, `pihole`, and `dockge`, plus `fstab.txt` for the Immich storage mount.
-* **`Truenas/notes.md`** — ZFS pool layout, drive inventory, NFS share paths, iSCSI targets, and config backup notes.
+- **`Dionysus/`** — Docker Compose files for `plex` and `dockge`, plus `fstab.txt` for the TrueNAS NFS media mount.
+- **`Hermes/`** — Docker Compose files for `immich`, `home-assistant`, `pihole`, and `dockge`, plus `fstab.txt` for the Immich storage mount.
+- **`NYX/notes.md`** — Intel NUC hardware specs, Tailscale exit node settings, and Windows power configuration.
+- **`Truenas/notes.md`** — ZFS pool layout, drive inventory, NFS share paths, iSCSI targets, and config backup notes.
 
 ---
 
 ## Maintenance Notes
-* **Media Mount:** TrueNAS NFS share mounted to `/mnt/media` on Dionysus.
-* **Immich Storage:** Mounted via TrueNAS on Hermes.
-* **Secrets Policy:** `.env` files, passwords, and TrueNAS `.tar`/`.db` config backups are intentionally excluded from this repository.
+- **Media Mount:** TrueNAS NFS share mounted to `/home/dionysus/plex/media` on Dionysus.
+- **Immich Storage:** Mounted via TrueNAS on Hermes.
+- **Secrets Policy:** `.env` files, passwords, and TrueNAS `.tar`/`.db` config backups are intentionally excluded from this repository.
 
 ## Change Log
-* **2026-11-28:** Initialized GitHub homelab documentation; separated Plex onto Dionysus (1035G1) and documented Hermes (8279U) and TrueNAS.
+- **2026-11-28:** Initialized GitHub homelab documentation; separated Plex onto Dionysus (i5-1035G1) and documented Hermes (i5-8279U), NYX (i3-8109U), and TrueNAS.
