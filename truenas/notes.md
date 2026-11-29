@@ -32,6 +32,12 @@
 | `SavageApple` | `7TB` | PC 1 (`192.168.0.249`) | Block storage |
 | `Oblivion` | `7TB` | PC 2 (`192.168.0.250`) | Block storage |
 
+### SMB Shares
+| Share Name | Dataset Path | Clients | Purpose |
+| :--- | :--- | :--- | :--- |
+| `[e.g., Media]` | `/mnt/Storage/Storage/Media` | SavageApple, Oblivion | Network file access |
+| `[e.g., Documents]` | `/mnt/Storage/...` | SavageApple, Oblivion | Shared files & backups |
+
 ---
 
 ## Services Running on TrueNAS
