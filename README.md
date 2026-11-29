@@ -15,14 +15,14 @@ graph TD
     end
 
     subgraph Clients ["Workstations"]
-        PC1["PC 1"]
-        PC2["PC 2"]
+        PC1["SavageApple"]
+        PC2["Oblivion"]
     end
 
     NAS -- "NFS (Media)" --> DIONYSUS
     NAS -- "Storage Mount (Photos)" --> HERMES
-    NAS -- "iSCSI Block Storage" --> SavageApple
-    NAS -- "iSCSI Block Storage" --> Oblivion
+    NAS -- "iSCSI Block Storage" --> PC1
+    NAS -- "iSCSI Block Storage" --> PC2
 ```
 
 ---
