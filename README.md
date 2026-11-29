@@ -10,8 +10,8 @@ graph TD
     end
 
     subgraph Compute ["Compute Nodes (Debian Headless)"]
-        DIONYSUS["Dionysus (Beelink 1035G1)<br/>Plex (Quick Sync), Dockge"]
-        HERMES["Hermes (Beelink 8279U)<br/>Immich, Home Assistant, Pi-hole, CUPS, Dockge"]
+        DIONYSUS["Dionysus (Beelink i5-1035G1)<br/>Plex (Quick Sync), Dockge"]
+        HERMES["Hermes (Beelink i5-8279U)<br/>Immich, Home Assistant, Pi-hole, CUPS, Dockge"]
     end
 
     subgraph Networking ["Networking / Remote Access"]
@@ -36,8 +36,8 @@ graph TD
 | Node | Hardware | OS | Local IP | Services |
 | :--- | :--- | :--- | :--- | :--- |
 | **TrueNAS** | i7-3770k / ASUS Z77 Sabertooth / 24GB RAM | TrueNAS | `192.168.0.214` | ZFS Storage, iSCSI, Syncthing, NFS |
-| **Dionysus** (Media Node) | Beelink 1035G1 / 16GB RAM | Debian | `192.168.0.232` | Plex (Docker + Quick Sync), Dockge |
-| **Hermes** (Utility Node) | Beelink 8279U / 16GB RAM | Debian | `192.168.0.231` | Immich, Home Assistant, Pi-hole, CUPS, Dockge |
+| **Dionysus** (Media Node) | Beelink i5-1035G1 / 16GB RAM | Debian | `192.168.0.232` | Plex (Docker + Quick Sync), Dockge |
+| **Hermes** (Utility Node) | Beelink i5-8279U / 16GB RAM | Debian | `192.168.0.231` | Immich, Home Assistant, Pi-hole, CUPS, Dockge |
 | **NYX** (Network Node) | Intel NUC i3-8109U / 4GB RAM | Windows | `192.168.0.36` | Tailscale Exit Node |
 | **SavageApple** (PC) | i9-10900k / ASUS Z590-E ROG STRIX / 64GB RAM | Windows | `192.168.0.249` | Gaming/Work Station |
 | **Oblivion** (PC) | Ryzen 9 9900x / MSI X670E MAG Tomahawk / 32GB RAM | Windows | `192.168.0.250` | Gaming/Work Station |
