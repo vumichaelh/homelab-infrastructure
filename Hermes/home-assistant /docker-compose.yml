@@ -9,6 +9,7 @@ services:
       - TZ=America/Los_Angeles
     volumes:
       - /opt/stacks/home-assistant/config:/config
-      - /mnt/wd_backup/Security_Footage:/media/nas_recordings
+      - /mnt/mycloud_recordings/ha_cameras:/media/nas_recordings
       - /run/dbus:/run/dbus:ro
-      - /etc/localtime:/etc/localtime:rohermes@Hermes:~$
+      - /etc/localtime:/etc/localtime:ro
+networks: {}
