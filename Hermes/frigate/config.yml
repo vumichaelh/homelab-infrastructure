@@ -1,0 +1,59 @@
+mqtt:
+  enabled: true
+  host: 192.168.0.231
+  port: 1883
+
+cameras:
+  front_door:
+    enabled: true
+    ffmpeg:
+      inputs:
+        - path: rtsp://<CAMERA_USER>:<CAMERA_PASS>@<CAMERA_IP>:554/stream1
+          roles:
+            - record
+        - path: rtsp://<CAMERA_USER>:<CAMERA_PASS>@<CAMERA_IP>:554/stream2
+          roles:
+            - detect
+    detect:
+      enabled: true
+      width: 640
+      height: 360
+      fps: 5
+    record:
+      enabled: true
+      continuous:
+        days: 7
+      alerts:
+        retain:
+          days: 30
+      detections:
+        retain:
+          days: 30
+
+  garage:
+    enabled: true
+    ffmpeg:
+      inputs:
+        - path: rtsp://<CAMERA_USER>:<CAMERA_PASS>@<CAMERA_IP>:554/stream1
+          roles:
+            - record
+        - path: rtsp://<CAMERA_USER>:<CAMERA_PASS>@<CAMERA_IP>:554/stream2
+          roles:
+            - detect
+    detect:
+      enabled: true
+      width: 640
+      height: 360
+      fps: 5
+    record:
+      enabled: true
+      continuous:
+        days: 7
+      alerts:
+        retain:
+          days: 30
+      detections:
+        retain:
+          days: 30
+
+version: 0.18-0
