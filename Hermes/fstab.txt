@@ -17,3 +17,4 @@ UUID=9c256f4c-4ed3-4c6d-b556-c7ea006f7f2e none            swap    sw            
 192.168.0.214:/mnt/Storage/Immich /mnt/truenas_immich nfs defaults,auto,_netdev,nfsvers=3 0 0
 //192.168.0.116/MyCloud /mnt/wd_backup cifs credentials=/etc/smbcredentials,uid=1000,gid=1000,iocharset=utf8,file_mode=0777,dir_mode=0777 0 0
 192.168.0.214:/mnt/Storage/Storage/Photos /mnt/truenas_existing_photos nfs ro,auto,_netdev
+//192.168.0.116/MyCloud /mnt/mycloud_recordings cifs credentials=/root/.smbcredentials,vers=3.0,uid=1000,gid=1000,file_mode=0775,dir_mode=0775,_netdev,nofail 0 0
