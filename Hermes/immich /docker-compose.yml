@@ -79,5 +79,25 @@ services:
     healthcheck:
       disable: false
 
+  immich-public-proxy:
+    container_name: immich_public_proxy
+    image: alangrainger/immich-public-proxy:latest
+    restart: unless-stopped
+    environment:
+      IMMICH_URL: http://immich_server:2283
+      PUBLIC_BASE_URL: https://galleries.yourdomain.com
+      TZ: America/Los_Angeles
+    depends_on:
+      - immich-server
+
+  pangolin-site:
+    container_name: pangolin_site
+    image: fosrl/pangolin-cli:latest
+    restart: unless-stopped
+    environment:
+      PANGOLIN_ENDPOINT: https://pangolin.yourdomain.com
+      SITE_ID: YOUR_SITE_ID_HERE
+      SITE_SECRET: YOUR_SITE_SECRET_HERE
+      
 volumes:
   model-cache:
